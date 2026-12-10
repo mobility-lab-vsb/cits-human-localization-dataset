@@ -11,17 +11,17 @@ a track ID, an image bounding box and a WGS84 position on the ground plane.
 ```
 data/
   real/real_detections.jsonl                 real recording, one camera frame per line
-  simulated/simulated_detections.jsonl       simulation, one detection per line
+  simulated/simulated_detections.jsonl       simulation, one frame per line
 ```
 
 ## Overview
 
 |  | Real | Simulated |
 |---|---|---|
-| Records | 64,381 frames (13,438 without a detection) | 16,174 detections |
+| Records | 64,381 frames (13,438 without a detection) | 16,174 frames |
 | Detections | 167,317 | 16,174 |
-| Track IDs | 2,935 | 57 |
-| Time span | 107.3 min | 0.7–42.5 s (median track length 28.5 s) |
+| Track IDs | 2,935 | 57 (one simulation run each) |
+| Time span | 107.3 min | 57 runs of 15.7–41.7 s (median 28.5 s) |
 | Sampling | 10 Hz | ~10.6 Hz, irregular (median step 0.094 s) |
 
 Both files are in [JSON Lines](https://jsonlines.org/) format: one JSON object per line.
@@ -47,7 +47,9 @@ Both files are in [JSON Lines](https://jsonlines.org/) format: one JSON object p
 
 ## Simulated data
 
-`data/simulated/simulated_detections.jsonl`: one line per detection, ordered by track and time.
+`data/simulated/simulated_detections.jsonl`: one line per frame. Each simulation run contains a
+single pedestrian, so every frame has exactly one detection and the track ID identifies the run.
+Lines are ordered by run and time; the time starts again from zero in every run.
 
 ```json
 {"id": 1, "timestamp": 0.685, "bbox": [1790.56, 555.56, 1888.02, 743.92],
@@ -56,8 +58,8 @@ Both files are in [JSON Lines](https://jsonlines.org/) format: one JSON object p
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | int | track ID |
-| `timestamp` | float | time since the start of the simulation [s] |
+| `id` | int | track ID; one per simulation run |
+| `timestamp` | float | time since the start of the run [s] |
 | `bbox` | [x1, y1, x2, y2] | bounding box in image pixels |
 | `gps_wgs84` | [lat, lon] | position of the pedestrian [degrees, WGS84] |
 | `speed` | float | speed of the pedestrian reported by the simulator [m/s] |
